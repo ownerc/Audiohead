@@ -1,11 +1,6 @@
 package service;
 
-import model.Genre;
-import model.Media;
-import model.Music;
-import model.Podcast;
-import model.Audiobook;
-
+import model.*;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -18,13 +13,13 @@ public class Catalog {
     }
 
     private void musicCatalog() {
-        musicList.add(new Music("Life in a Glasshouse", "Radiohead", 437, Genre.ROCK));
-        musicList.add(new Music("I Might Be Wrong", "Radiohead", 454, Genre.ROCK));
+        musicList.add(new Music("Life in a Glasshouse", "Radiohead", 277, Genre.ROCK));
+        musicList.add(new Music("I Might Be Wrong", "Radiohead", 294, Genre.ROCK));
         musicList.add(new Music("Bohemian Rhapsody", "Queen", 354, Genre.ROCK));
         musicList.add(new Music("As It Was", "Harry Styles", 167, Genre.POP));
         musicList.add(new Music("L'Amour de Ma Vie", "Billie Eilish", 535, Genre.POP));
         musicList.add(new Music("Clair de Lune", "Debussy", 300, Genre.CLASSICAL));
-        musicList.add(new Podcast("Flow Podcast", "Flow Studios", 5400, Genre.RAP));
+        musicList.add(new Podcast("Venus Podcast", "Venus Studio", 5400, Genre.POP));
         musicList.add(new Audiobook("Dom Casmurro", "Machado de Assis", 7200, Genre.CLASSICAL));
     }
 

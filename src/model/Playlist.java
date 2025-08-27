@@ -46,7 +46,7 @@ public class Playlist {
             return;
         }
 
-        System.out.println("Adicionado à playlist\"" + name + "\":");
+        System.out.println("Conteúdo da playlist\"" + name + "\":");
         for (int i = 0; i < medias.size(); i++) {
             System.out.println((i + 1) + ". " + medias.get(i));
         }

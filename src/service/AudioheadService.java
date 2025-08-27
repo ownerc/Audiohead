@@ -1,9 +1,9 @@
 package service;
 
+import exception.EmptyFieldException;
 import exception.InvalidPlaylistException;
 import exception.InvalidMusicException;
 import model.*;
-
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
@@ -41,7 +41,11 @@ public class AudioheadService {
                     viewCatalog();
                     break;
                 case "2":
-                    createPlaylist();
+                    try {
+                        createPlaylist();
+                    } catch (EmptyFieldException e) {
+                        System.out.println(e.getMessage());
+                    }
                     break;
                 case "3":
                     viewPlaylists();
@@ -56,7 +60,11 @@ public class AudioheadService {
                     viewPlaylistContent();
                     break;
                 case "7":
-                    searchCatalog();
+                    try {
+                        searchCatalog();
+                    } catch (EmptyFieldException e) {
+                        System.out.println(e.getMessage());
+                    }
                     break;
                 case "8":
                     running = false;
@@ -72,9 +80,12 @@ public class AudioheadService {
         catalog.printAllMusic();
     }
 
-    private void createPlaylist() {
+    private void createPlaylist() throws EmptyFieldException {
         System.out.print("Nome da playlist: ");
         String name = scanner.nextLine();
+        if (name.trim().isEmpty()) {
+            throw new EmptyFieldException("O nome da playlist não pode estar vazio.");
+        }
         Playlist playlist = new Playlist(name);
         user.addPlaylist(playlist);
         System.out.println("Playlist \"" + name + "\" criada com sucesso.");
@@ -98,10 +109,10 @@ public class AudioheadService {
         try {
             Playlist playlist = selectPlaylist();
             catalog.printAllMusic();
-            System.out.print("Insira o número da mídia para adicionar: ");
+            System.out.print("Insira o número da mídia que deseja adicionar: ");
             int index = parseIndex(scanner.nextLine(), catalog.getAllMusic().size());
 
-            if (index == -1) throw new InvalidMusicException("Mídia inválida.");
+            if (index == -1) throw new InvalidMusicException("Os dados inseridos são inválidos.");
 
             Media media = catalog.getAllMusic().get(index);
             playlist.addMedia(media);
@@ -147,7 +158,7 @@ public class AudioheadService {
         }
     }
 
-    private void searchCatalog() {
+    private void searchCatalog() throws EmptyFieldException {
         System.out.println("\nBuscar por:");
         System.out.println("1. Título");
         System.out.println("2. Artista");
@@ -161,11 +172,13 @@ public class AudioheadService {
             case "1":
                 System.out.print("Digite parte do título: ");
                 String title = scanner.nextLine();
+                if (title.trim().isEmpty()) throw new EmptyFieldException("O título não pode estar vazio.");
                 results = catalog.searchByTitle(title);
                 break;
             case "2":
                 System.out.print("Digite parte do nome do artista: ");
                 String artist = scanner.nextLine();
+                if (artist.trim().isEmpty()) throw new EmptyFieldException("O nome do artista não pode estar vazio.");
                 results = catalog.searchByArtist(artist);
                 break;
             case "3":
